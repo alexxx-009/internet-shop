@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интернет-магазин</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233459d1'/%3E%3Cpath d='M7 9h3l3 13h12l3-10H11' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='15' cy='25' r='2' fill='white'/%3E%3Ccircle cx='23' cy='25' r='2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Интернет-магазин</h1>
+    <button id="open-cart" type="button">Корзина (<span id="cart-count">0</span>)</button>
+  </header>
+  <main>
+    <section class="filters" aria-label="Фильтры каталога">
+      <label>Поиск <input id="search" type="search" placeholder="Название товара"></label>
+      <label>Категория <select id="category"><option value="">Все категории</option></select></label>
+      <label>Сортировка
+        <select id="sort">
+          <option value="">По умолчанию</option>
+          <option value="price-asc">Сначала дешёвые</option>
+          <option value="price-desc">Сначала дорогие</option>
+          <option value="rating-desc">По рейтингу</option>
+        </select>
+      </label>
+    </section>
+    <p id="category-status" role="status"></p>
+    <p id="catalog-status" role="status"></p>
+    <section id="products" class="products" aria-label="Товары"></section>
+    <nav class="pagination" aria-label="Страницы каталога">
+      <button id="prev" type="button">Назад</button>
+      <span id="page-label">Страница 1 из 1</span>
+      <button id="next" type="button">Вперёд</button>
+    </nav>
+    <p id="order-result" role="status"></p>
+  </main>
+  <dialog id="product-dialog">
+    <button class="close" type="button" data-close="product-dialog">Закрыть</button>
+    <div id="product-detail" role="status"></div>
+    <h3>Похожие товары</h3>
+    <div id="similar-status" role="status"></div>
+    <div id="similar" class="products"></div>
+  </dialog>
+  <dialog id="cart-dialog">
+    <button class="close" type="button" data-close="cart-dialog">Закрыть</button>
+    <h2>Корзина</h2>
+    <div id="cart-status" role="status"></div>
+    <div id="cart-items"></div>
+    <p id="cart-total"></p>
+    <label>Способ отправки
+      <select id="order-method">
+        <option value="async">async/await</option>
+        <option value="then">.then()</option>
+      </select>
+    </label>
+    <button id="checkout" type="button">Оформить заказ</button>
+  </dialog>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
